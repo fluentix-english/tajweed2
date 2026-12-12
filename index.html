@@ -284,14 +284,14 @@
   function fmtDate(iso){
     try{
       var d = new Date(iso);
-      var date = d.toLocaleDateString("ar-EG",{year:"numeric",month:"long",day:"numeric"});
-      var time = d.toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"});
+      var date = d.toLocaleDateString("ar-EG-u-nu-latn",{year:"numeric",month:"long",day:"numeric"});
+      var time = d.toLocaleTimeString("ar-EG-u-nu-latn",{hour:"2-digit",minute:"2-digit"});
       return date + " – " + time;
     }catch(e){ return ""; }
   }
 
   function verdictHtml(pass){
-    return '<span class="verdict ' + (pass?"pass":"fail") + '">' + (pass?"ناجح":"لم يجتز") + '</span>';
+    return '<span class="verdict ' + (pass?"pass":"fail") + '">' + (pass?"ناجح":"راسب") + '</span>';
   }
 
   function renderQuestion(){
