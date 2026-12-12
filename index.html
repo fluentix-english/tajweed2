@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b6b4f">
+<title>اختبار التجويد – المستوى الثاني</title>
+<style>
+  :root{
+    --green:#0b6b4f;
+    --green-dark:#084e39;
+    --gold:#b58a2b;
+    --ink:#1d2320;
+    --muted:#6b7370;
+    --line:#ded9cc;
+    --cream:#f7f5ee;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic","Traditional Arabic",serif;
+    font-size:17px;
+    line-height:1.75;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 14px 28px}
+  /* ---------- banner ---------- */
+  header.banner{
+    background:linear-gradient(160deg,var(--green) 0%,var(--green-dark) 100%);
+    color:#fff;
+    padding:18px 16px 20px;
+    border-bottom:4px solid var(--gold);
+    text-align:center;
+  }
+  .school{font-size:15px;letter-spacing:.2px;opacity:.92}
+  .title{font-size:22px;font-weight:700;margin:6px 0 4px;line-height:1.4}
+  .teacher{font-size:14px;opacity:.9}
+  .badge{
+    display:inline-block;margin-top:10px;padding:3px 14px;border-radius:999px;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.45);
+    font-size:13px;
+  }
+  /* ---------- cards ---------- */
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:18px;
+    padding:18px 16px;margin-top:16px;
+    box-shadow:0 6px 18px rgba(24,40,32,.05);
+  }
+  h2{font-size:19px;margin:0 0 8px;color:var(--green-dark)}
+  p.note{color:var(--muted);font-size:15px;margin:8px 0 0}
+  ul.rules{margin:10px 0 0;padding-inline-start:20px;color:#3d4642;font-size:15.5px}
+  ul.rules li{margin-bottom:6px}
+  /* ---------- form ---------- */
+  label.field{display:block;margin-top:14px;font-size:15px;font-weight:600;color:#33403a}
+  input[type=text]{
+    width:100%;margin-top:6px;padding:14px 14px;font-size:17px;font-family:inherit;
+    border:1.5px solid var(--line);border-radius:14px;background:#fdfcf8;color:var(--ink);
+  }
+  input[type=text]:focus{outline:none;border-color:var(--green);background:#fff}
+  .btn{
+    display:block;width:100%;border:none;border-radius:15px;font-family:inherit;
+    font-size:18px;font-weight:700;padding:16px 14px;margin-top:18px;cursor:pointer;
+  }
+  .btn-primary{background:var(--green);color:#fff}
+  .btn-primary:active{background:var(--green-dark)}
+  .btn-primary[disabled]{background:#b9c6c0;cursor:default}
+  .btn-ghost{background:#fff;color:var(--green-dark);border:1.5px solid var(--line)}
+  .err{color:#a3231b;font-size:14.5px;margin-top:10px;min-height:20px}
+  /* ---------- quiz ---------- */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+  .counter{font-size:15px;color:var(--green-dark);font-weight:700}
+  .progress{height:8px;border-radius:999px;background:#e6e2d6;overflow:hidden;margin:6px 0 16px}
+  .progress > i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s ease}
+  .qtext{
+    font-size:clamp(18px,4.7vw,21px);line-height:1.95;font-weight:600;
+    margin:0 0 16px;color:#16211c;
+  }
+  .ayah{
+    font-family:"Noto Naskh Arabic","Traditional Arabic","Scheherazade New",serif;
+    font-size:1.12em;color:#7a4b00;white-space:nowrap;
+  }
+  .opt{
+    display:flex;align-items:flex-start;gap:10px;width:100%;text-align:right;
+    background:#fff;border:1.5px solid var(--line);border-radius:15px;
+    padding:14px 14px;margin-bottom:10px;font-family:inherit;font-size:17px;
+    line-height:1.7;color:var(--ink);cursor:pointer;
+  }
+  .opt .letter{
+    flex:0 0 28px;height:28px;border-radius:50%;background:#f0eee6;color:#4b554f;
+    font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px;
+  }
+  .opt.sel{border-color:var(--green);background:#eaf5f0}
+  .opt.sel .letter{background:var(--green);color:#fff}
+  .nav{display:flex;gap:10px;margin-top:6px}
+  .nav .btn{margin-top:0}
+  .nav .btn-ghost{flex:0 0 34%}
+  .nav .btn-primary{flex:1}
+  /* ---------- result ---------- */
+  .result-head{text-align:center;margin-top:6px}
+  .who{color:var(--muted);font-size:15px}
+  .score{font-size:46px;font-weight:800;color:var(--green-dark);line-height:1.2;margin:8px 0 0}
+  .score small{font-size:20px;font-weight:600;color:var(--muted)}
+  .pct{font-size:20px;color:var(--gold);font-weight:700;margin-top:2px}
+  .verdict{
+    display:inline-block;margin-top:12px;padding:8px 26px;border-radius:999px;
+    font-size:19px;font-weight:800;
+  }
+  .pass{background:#e6f4ec;color:#0b6b4f;border:1.5px solid #9ccdb5}
+  .fail{background:#fdecea;color:#a3231b;border:1.5px solid #e9b3ae}
+  .divider{height:1px;background:var(--line);margin:18px 0}
+  .meta{font-size:14.5px;color:var(--muted);text-align:center;line-height:1.9}
+  footer{text-align:center;color:#8b938e;font-size:13px;margin-top:22px}
+</style>
+</head>
+<body>
+
+<header class="banner">
+  <div class="school">مدارس الثغر النموذجية</div>
+  <div class="title">اختبار التجويد</div>
+  <div class="teacher">إعداد: مستر محمود عبده</div>
+  <div class="badge">المستوى الثاني</div>
+</header>
+
+<div class="wrap">
+
+  <!-- ===== start ===== -->
+  <section id="screen-start" hidden>
+    <div class="card">
+      <h2>قبل أن تبدأ</h2>
+      <ul class="rules">
+        <li>عدد الأسئلة: <strong id="qcount">31</strong> سؤالًا.</li>
+        <li>لكل سؤال إجابة واحدة صحيحة.</li>
+        <li>الاختبار يُؤدّى <strong>مرة واحدة فقط</strong>، وبعد التسليم تظهر النتيجة ولا يمكن الإجابة مرة أخرى.</li>
+        <li>الإجابات الصحيحة لا تُعرض بعد التسليم.</li>
+      </ul>
+      <label class="field" for="sname">اسم الطالب</label>
+      <input id="sname" type="text" inputmode="text" autocomplete="name" placeholder="اكتب اسمك بالكامل">
+      <label class="field" for="sclass">الصف / المجموعة <span style="font-weight:400;color:var(--muted)">(اختياري)</span></label>
+      <input id="sclass" type="text" inputmode="text" placeholder="مثال: 6A">
+      <div class="err" id="startErr"></div>
+      <button class="btn btn-primary" id="btnStart" type="button">ابدأ الاختبار</button>
+    </div>
+    <footer>اختبار التجويد – المستوى الثاني · مدارس الثغر النموذجية</footer>
+  </section>
+
+  <!-- ===== quiz ===== -->
+  <section id="screen-quiz" hidden>
+    <div class="card">
+      <div class="topbar">
+        <div class="counter" id="counter">السؤال 1 من 31</div>
+      </div>
+      <div class="progress"><i id="bar"></i></div>
+      <p class="qtext" id="qtext"></p>
+      <div id="opts"></div>
+      <div class="nav">
+        <button class="btn btn-ghost" id="btnPrev" type="button">السابق</button>
+        <button class="btn btn-primary" id="btnNext" type="button">التالي</button>
+      </div>
+    </div>
+    <footer>اختبار التجويد – المستوى الثاني · مدارس الثغر النموذجية</footer>
+  </section>
+
+  <!-- ===== result ===== -->
+  <section id="screen-result" hidden>
+    <div class="card">
+      <div class="result-head">
+        <div class="who" id="rName"></div>
+        <div class="score"><span id="rScore"></span> <small>من <span id="rTotal"></span></small></div>
+        <div class="pct" id="rPct"></div>
+        <div id="rVerdict"></div>
+      </div>
+      <div class="divider"></div>
+      <div class="meta">
+        <div id="rDate"></div>
+        <div id="rNote"></div>
+      </div>
+    </div>
+    <footer>اختبار التجويد – المستوى الثاني · مدارس الثغر النموذجية</footer>
+  </section>
+
+  <!-- ===== locked ===== -->
+  <section id="screen-locked" hidden>
+    <div class="card">
+      <h2 style="text-align:center">لقد أدّيت هذا الاختبار بالفعل</h2>
+      <div class="result-head">
+        <div class="who" id="lName"></div>
+        <div class="score"><span id="lScore"></span> <small>من <span id="lTotal"></span></small></div>
+        <div class="pct" id="lPct"></div>
+        <div id="lVerdict"></div>
+      </div>
+      <div class="divider"></div>
+      <div class="meta">
+        <div id="lDate"></div>
+        <div>لا يمكن الإجابة على الاختبار مرة أخرى من هذا الجهاز.</div>
+      </div>
+    </div>
+    <footer>اختبار التجويد – المستوى الثاني · مدارس الثغر النموذجية</footer>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var KEY = "tajweed2_l2_attempt_v1";
+  var PASS_PCT = 50;
+  var LETTERS = ["أ","ب","ج","د"];
+
+  var QUESTIONS = [
+    {t:"tf",  q:"حروف طرف اللسان اتحدت في المخرج واختلفت في الصفة.", a:0},
+    {t:"tf",  q:"الأصل في التحريك عند حفص الكسر، أما التحريك بالفتح أو الضم فمن الاستثناءات.", a:0},
+    {t:"mcq", q:"الحروف المشتركة بين الهمس والرخاوة هي:", o:["حثه شخص فسكت","فحثه شخص س","لا شيء مما ذُكر"], a:1},
+    {t:"mcq", q:"من اعتبر مخارج الحروف أربعة عشر مخرجًا؟", o:["ابن الجزري","سيبويه والشاطبي","الفرّاء وقطرب"], a:2},
+    {t:"mcq", q:"الحكم في ﴿مَنْ ۜ رَاقٍ﴾ عند حفص من طريق الشاطبية:", o:["إظهار حلقي","إظهار بسبب السكت","إدغام كامل"], a:1},
+    {t:"tf",  q:"يُعدّ وصف اللين ملازمًا للواو والياء، سواء فُتح ما قبلها أو سبقت بحركة مجانسة.", a:1},
+    {t:"tf",  q:"كل إطباق استعلاء، وليس كل استعلاء إطباقًا.", a:0},
+    {t:"mcq", q:"حكم الراء في ﴿أَن رَّآهُ﴾:", o:["مفخّمة","مرقّقة"], a:0},
+    {t:"mcq", q:"في ﴿أُجِيبَت دَّعْوَتُكُمَا﴾ نوع الإدغام:", o:["إدغام متجانس","إدغام متماثل","إدغام متقارب"], a:0},
+    {t:"mcq", q:"إذا سكن حرف غير مدّي وأتى بعده حرف محرّك مثله وجب إدغام الأول في الثاني، فهذا:", o:["إدغام متجانس","إدغام متماثل"], a:1},
+    {t:"mcq", q:"الراء في ﴿لَبِالْمِرْصَادِ﴾:", o:["مفخّمة","مرقّقة","الوجهان"], a:0},
+    {t:"mcq", q:"الهاء في ﴿يَرْضَهُ لَكُمْ﴾ متحركة ووقعت بين متحركين:", o:["تُقرأ بالصلة","تُقرأ بغير الصلة"], a:1},
+    {t:"mcq", q:"حكم الإدغام في ﴿بَسَطتَ﴾:", o:["إدغام متقاربين","إدغام متجانسين ناقص","إدغام متجانسين كامل"], a:1},
+    {t:"mcq", q:"علاقة الحروف اللثوية بالجوف:", o:["لا توجد علاقة","تقارب","تباعد"], a:2},
+    {t:"mcq", q:"في ﴿بِمَا عَصَوا وَّكَانُوا﴾ العلاقة بين الكلمتين:", o:["لا علاقة لوجود مانع الصفر المستدير","تماثل صغير حكمه الإدغام","الأول حرف مد مقدّر فلا علاقة"], a:1},
+    {t:"mcq", q:"إذا كان الحرف الأول متحركًا والثاني متحركًا فيُسمى الالتقاء:", o:["صغيرًا","كبيرًا","مطلقًا"], a:1},
+    {t:"mcq", q:"سُمّي الكبير كبيرًا:", o:["لكثرة العمل به","لبُعد المخارج","لأن حكمه الإظهار دائمًا"], a:0},
+    {t:"mcq", q:"حرف لا يُدغم مطلقًا، لا في مثله ولا في مجانسه ولا في قريبه:", o:["النون","اللام","الهمزة","الباء"], a:2},
+    {t:"mcq", q:"إدخال حرف ساكن في آخر متحرك بحيث يصيران حرفًا واحدًا مشددًا، هذا تعريف:", o:["الإظهار","الإدغام","القلب","الإخفاء"], a:1},
+    {t:"mcq", q:"إذا التقى حرفان متفقان في المخرج واختلفا في صفة أو أكثر فهذا:", o:["التماثل","التجانس","التقارب","التباعد"], a:1},
+    {t:"mcq", q:"من حالات الإدغام في التجانس:", o:["القاف مع الكاف","الباء في الميم","اللام في الشين"], a:1},
+    {t:"mcq", q:"إذا التقى حرفان متماثلان فيتوجّب الإدغام إذا كان:", o:["صغيرًا","كبيرًا","مطلقًا"], a:0},
+    {t:"mcq", q:"من الأمثلة على إدغام التماثل الصغير:", o:["﴿عَلَيْهِم مِّنَ﴾","﴿يَعْلَم مَّا﴾","﴿تُتْلَى﴾","﴿مَنَاسِكَكُمْ﴾"], a:0},
+    {t:"mcq", q:"الحكم في كلمة ﴿تَأْمَنَّا﴾:", o:["تماثل صغير حكمه الإدغام","تماثل كبير حكمه الإدغام"], a:1},
+    {t:"mcq", q:"من الحروف المتجانسة:", o:["خ - ح","ق - ك","ط - ظ","ص - ز"], a:3},
+    {t:"mcq", q:"من أمثلة المتقاربين:", o:["ق - ه","ض - د","ث - ك","ظ - ذ"], a:1},
+    {t:"mcq", q:"علاقة حروف طرف اللسان مع الأقصى:", o:["تجانس","تقارب","تباعد"], a:2},
+    {t:"mcq", q:"من موانع الإدغام:", o:["الصفر المستطيل","السكت","التنوين","الشدة الأصلية"], a:1},
+    {t:"mcq", q:"تُدغم الطاء في الدال إدغامًا:", o:["كاملًا","ناقصًا","كل ما سبق","لا شيء مما سبق"], a:3},
+    {t:"mcq", q:"ما الذي يمنع نقط العلاقة بين الحرف الذي قبله والحرف الذي بعده؟", o:["الشدة العارضة","الصلة الصغرى","همزة الوصل"], a:2},
+    {t:"mcq", q:"الشدة الأصلية فيما يأتي:", o:["الرَّحْمَن","مِن مَّال","يُذَكِّرُ","بِرَبِّكُمْ"], a:2}
+  ];
+
+  var TOTAL = QUESTIONS.length;
+  var idx = 0;
+  var answers = [];
+  for (var k=0;k<TOTAL;k++) answers.push(null);
+  var submitted = false;
+
+  function $(id){ return document.getElementById(id); }
+
+  function opts(q){
+    return q.t === "tf" ? ["صح","خطأ"] : q.o;
+  }
+
+  function markAyah(s){
+    return s.replace(/﴿([^﴾]*)﴾/g, '<span class="ayah">﴿$1﴾</span>');
+  }
+
+  function readSaved(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      if(!raw) return null;
+      var o = JSON.parse(raw);
+      if(o && typeof o.score === "number" && typeof o.total === "number") return o;
+      return null;
+    }catch(e){ return null; }
+  }
+
+  function save(o){
+    try{ localStorage.setItem(KEY, JSON.stringify(o)); return true; }
+    catch(e){ return false; }
+  }
+
+  function show(id){
+    ["screen-start","screen-quiz","screen-result","screen-locked"].forEach(function(s){
+      $(s).hidden = (s !== id);
+    });
+    window.scrollTo(0,0);
+  }
+
+  function fmtDate(iso){
+    try{
+      var d = new Date(iso);
+      var date = d.toLocaleDateString("ar-EG",{year:"numeric",month:"long",day:"numeric"});
+      var time = d.toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"});
+      return date + " – " + time;
+    }catch(e){ return ""; }
+  }
+
+  function verdictHtml(pass){
+    return '<span class="verdict ' + (pass?"pass":"fail") + '">' + (pass?"ناجح":"لم يجتز") + '</span>';
+  }
+
+  function renderQuestion(){
+    var q = QUESTIONS[idx];
+    var o = opts(q);
+    $("counter").textContent = "السؤال " + (idx+1) + " من " + TOTAL;
+    $("bar").style.width = ((idx+1)/TOTAL*100).toFixed(1) + "%";
+    $("qtext").innerHTML = markAyah(q.q);
+
+    var box = $("opts");
+    box.innerHTML = "";
+    o.forEach(function(text,i){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt" + (answers[idx] === i ? " sel" : "");
+      b.setAttribute("aria-pressed", answers[idx] === i ? "true" : "false");
+      b.innerHTML = '<span class="letter">' + LETTERS[i] + '</span><span class="otext">' + markAyah(text) + '</span>';
+      b.addEventListener("click", function(){
+        answers[idx] = i;
+        renderQuestion();
+      });
+      box.appendChild(b);
+    });
+
+    $("btnPrev").style.visibility = idx === 0 ? "hidden" : "visible";
+    $("btnNext").textContent = (idx === TOTAL-1) ? "إظهار النتيجة" : "التالي";
+    $("btnNext").disabled = (answers[idx] === null);
+  }
+
+  function startTest(){
+    var name = $("sname").value.trim();
+    var cls = $("sclass").value.trim();
+    if(name.length < 3){
+      $("startErr").textContent = "اكتب اسمك أولًا (٣ أحرف على الأقل).";
+      $("sname").focus();
+      return;
+    }
+    $("startErr").textContent = "";
+    idx = 0;
+    for(var i=0;i<TOTAL;i++) answers[i] = null;
+    submitted = false;
+    window.__studentName = name;
+    window.__studentClass = cls;
+    renderQuestion();
+    show("screen-quiz");
+  }
+
+  function submitTest(){
+    if(submitted) return;
+    var missing = answers.filter(function(a){ return a === null; }).length;
+    if(missing > 0){
+      var ok = window.confirm("لم تُجب على " + missing + " سؤالًا. هل تريد تسليم الاختبار الآن؟");
+      if(!ok) return;
+    }
+    submitted = true;
+
+    var score = 0;
+    for(var i=0;i<TOTAL;i++){
+      if(answers[i] === QUESTIONS[i].a) score++;
+    }
+    var pct = Math.round(score/TOTAL*100);
+    var rec = {
+      v:1,
+      name: window.__studentName || "",
+      cls: window.__studentClass || "",
+      score: score,
+      total: TOTAL,
+      pct: pct,
+      pass: pct >= PASS_PCT,
+      at: new Date().toISOString()
+    };
+    var stored = save(rec);
+
+    $("rName").textContent = rec.name + (rec.cls ? " · " + rec.cls : "");
+    $("rScore").textContent = rec.score;
+    $("rTotal").textContent = rec.total;
+    $("rPct").textContent = rec.pct + "%";
+    $("rVerdict").innerHTML = verdictHtml(rec.pass);
+    $("rDate").textContent = fmtDate(rec.at);
+    $("rNote").textContent = stored
+      ? "تم حفظ النتيجة على هذا الجهاز، ولا يمكن الإجابة على الاختبار مرة أخرى منه."
+      : "تعذّر حفظ النتيجة على هذا المتصفح (التخزين مغلق)، فاحتفظ بهذه الصورة من النتيجة.";
+    show("screen-result");
+  }
+
+  function showLocked(rec){
+    $("lName").textContent = (rec.name || "") + (rec.cls ? " · " + rec.cls : "");
+    $("lScore").textContent = rec.score;
+    $("lTotal").textContent = rec.total;
+    $("lPct").textContent = rec.pct + "%";
+    $("lVerdict").innerHTML = verdictHtml(rec.pass);
+    $("lDate").textContent = rec.at ? fmtDate(rec.at) : "";
+    show("screen-locked");
+  }
+
+  $("qcount").textContent = TOTAL;
+  $("btnStart").addEventListener("click", startTest);
+  $("sname").addEventListener("keydown", function(e){ if(e.key === "Enter") startTest(); });
+  $("btnNext").addEventListener("click", function(){
+    if(answers[idx] === null) return;
+    if(idx === TOTAL-1){ submitTest(); return; }
+    idx++;
+    renderQuestion();
+  });
+  $("btnPrev").addEventListener("click", function(){
+    if(idx > 0){ idx--; renderQuestion(); }
+  });
+
+  var saved = readSaved();
+  if(saved){ showLocked(saved); }
+  else { show("screen-start"); }
+})();
+</script>
+</body>
+</html>
